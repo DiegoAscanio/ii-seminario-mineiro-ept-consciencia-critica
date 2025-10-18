@@ -1,0 +1,329 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  12pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[left=2cm,right=2cm,top=1cm,bottom=1cm,includehead,includefoot,headheight=28pt,headsep=5pt,footskip=15pt,heightrounded]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newlength{\cslentryspacingunit} % times entry-spacing
+\setlength{\cslentryspacingunit}{\parskip}
+\newenvironment{CSLReferences}[2] % #1 hanging-ident, #2 entry spacing
+ {% don't indent paragraphs
+  \setlength{\parindent}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+  \let\oldpar\par
+  \def\par{\hangindent=\cslhangindent\oldpar}
+  \fi
+  % set entry spacing
+  \setlength{\parskip}{#2\cslentryspacingunit}
+ }%
+ {}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{brazilian}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+% thanks (como no \author) para mostrar instituição do autor
+% como nota de rodapé
+\makeatletter
+\renewcommand\thefootnote{\arabic{footnote}}
+\makeatother
+
+\usepackage{caption}
+
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{setspace}
+% Ambiente Fonte: centralizado, espaçamento 1, itálico, sem espaço extra
+\newenvironment{Fonte}
+  {\par\begin{center}\begingroup\setstretch{1}\small}
+  {\par\endgroup\end{center}}
+
+% cabeçalhos e rodapés
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % limpa cabeçalho/rodapé
+
+% Cabeçalho à esquerda (2 linhas)
+\fancyhead[C]{%
+  \begin{tabular}[t]{@{}l@{}}
+    II Seminário Mineiro da Educação Profissional e Tecnológica  - 25 a 27 de setembro de 2025
+  \end{tabular}
+}
+
+% Rodapé central (2 linhas), sem número de página
+\fancyfoot[C]{%
+  \begin{tabular}[t]{@{}c@{}}
+    Mestrado Profissional em Educação Profissional e Tecnológica – ProfEPT CEFET-MG
+  \end{tabular}
+}
+
+% sem linhas de regra no topo/rodapé
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Alinhamento com a largura do texto
+\fancyheadoffset{0pt}
+\fancyfootoffset{0pt}
+
+% numero de página no canto inferior direito
+\fancyfoot[R]{\thepage}
+
+% Garante que a página "plain" (ex.: após \maketitle) use o mesmo estilo
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% pacote titling
+
+\usepackage{titling}
+% Sobe o bloco de título para "colar" no topo da página:
+%\setlength{\droptitle}{-6em} % ajuste fino: -4em a -10em conforme sua margem
+% Imagem acima do título:
+
+% --- Tamanhos desejados ---
+\newcommand{\TitleSize}{\fontsize{18pt}{22pt}\selectfont}     % título 18/22
+\newcommand{\SubTitleSize}{\fontsize{15pt}{18pt}\selectfont}  % subtítulo 15/18
+\newcommand{\AuthorSize}{\fontsize{12pt}{14.4pt}\selectfont}  % autores 12/14.4
+
+% --- Título com logo acima (ajuste seu includegraphics como já usa) ---
+\pretitle{%
+  \begin{center}
+  \vspace*{-1.5cm}%
+  \includegraphics[width=\textwidth]{images/logo.png}\\[0.75\baselineskip]
+  \TitleSize
+}
+
+% --- Subtítulo (Pandoc define \subtitle; aqui forçamos o tamanho 15pt) ---
+%\makeatletter
+%\providecommand{\subtitle}[1]{%
+%  \posttitle{%
+%    \par\vspace{.25\baselineskip}%
+%    {\SubTitleSize #1\par}%
+%  }%
+%}
+%\makeatother
+
+% --- Autores em 12pt (vale para um ou vários autores; \and funciona normalmente) ---
+%\preauthor{%
+%  \begin{center}\AuthorSize
+%}
+%\postauthor{\par\end{center}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Título do Artigo},
+  pdfauthor={; ; },
+  pdflang={pt-BR},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Título do Artigo}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Subtítulo do Artigo (Opcional)}
+\author{\href{mailto:author1@inst1.edu}{Nome Sobrenome Primeiro Autor}\thanks{Instituição do Primeiro Autor – ex.: CEFET-MG} \and \href{mailto:author2@inst2.edu}{Nome Sobrenome Segundo Autor}\thanks{Instituição do Segundo Autor – ex.: UEMG} \and \href{mailto:author3@inst3.edu}{Nome Sobrenome Terceiro Autor}\thanks{Instituição do Terceiro Autor – ex.: UEMG}}
+\date{21 de setembro de 2025}
+
+\begin{document}
+\maketitle
+
+\setstretch{1.5}
+\textbf{Resumo}
+
+Escreva aqui um \textbf{resumo} conciso (150--250 palavras) apresentando
+o tema, objetivo(s), método(s), resultado(s) principais e
+conclusão(ões). O resumo deve ser \textbf{informativo} e
+autossuficiente, sem citações extensas nem abreviações não definidas.
+
+\textbf{Palavras-chave:} palavra-chave 1; palavra-chave 2; palavra-chave
+3.
+
+\textbf{Abstract (opcional)}
+
+Short version of the abstract in English (if required by the venue).\\
+\textbf{Keywords:} keyword 1; keyword 2; keyword 3.
+
+\newpage
+
+\hypertarget{introduuxe7uxe3o}{%
+\section{Introdução}\label{introduuxe7uxe3o}}
+
+Contextualize o problema, a motivação e os objetivos do estudo.
+Apresente brevemente a lacuna na literatura e contribuições do artigo.
+Cite trabalhos relevantes no fluxo do texto, por exemplo, segundo Silva
+(\protect\hyperlink{ref-silva2020}{2020}), a estruturação do projeto
+influencia a qualidade dos resultados; estudos recentes reforçam esse
+ponto (\protect\hyperlink{ref-souza2022}{Souza; Pereira, 2022}).
+
+Contextualize o problema, a motivação e os objetivos do estudo.
+Apresente brevemente a lacuna na literatura e contribuições do artigo.
+Cite trabalhos relevantes no fluxo do texto, por exemplo, segundo Silva
+(\protect\hyperlink{ref-silva2020}{2020}), a estruturação do projeto
+influencia a qualidade dos resultados; estudos recentes reforçam esse
+ponto (\protect\hyperlink{ref-souza2022}{Souza; Pereira, 2022}).
+
+\hypertarget{referencial-teuxf3rico-ou-revisuxe3o-de-literatura}{%
+\section{Referencial teórico (ou Revisão de
+literatura)}\label{referencial-teuxf3rico-ou-revisuxe3o-de-literatura}}
+
+Organize os conceitos, definições e trabalhos relacionados. Use citações
+\textbf{narrativas} (ex.: \emph{Silva (2020) discute\ldots{}}) ou
+\textbf{parentéticas} (ex.: \emph{\ldots{} já observado (SILVA, 2020)}),
+conforme o estilo ABNT aplicado automaticamente pelo CSL.
+
+\hypertarget{metodologia}{%
+\section{Metodologia}\label{metodologia}}
+
+Descreva o delineamento do estudo, materiais e métodos, escopo,
+critérios de inclusão/exclusão, instrumentos, procedimentos e forma de
+análise dos dados. Detalhe o suficiente para permitir
+\textbf{reprodutibilidade}.
+
+\hypertarget{resultados}{%
+\section{Resultados}\label{resultados}}
+
+Apresente os resultados de forma clara, com \textbf{tabelas} e
+\textbf{figuras} quando necessário.
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{Desempenho comparativo.}\tabularnewline
+\toprule\noalign{}
+Métrica & Grupo A & Grupo B \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Métrica & Grupo A & Grupo B \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Acurácia (\%) & 92,3 & 88,7 \\
+Tempo (s) & 12,4 & 10,9 \\
+\end{longtable}
+
+\begin{Fonte}
+
+Fonte: (\protect\hyperlink{ref-souza2022}{Souza; Pereira, 2022}).
+
+\end{Fonte}
+
+\begin{figure}[H]
+  \centering
+  \caption{Exemplo de Imagem}
+  \includegraphics[width=0.6\textwidth]{images/Eleanor_Roosevelt_and_Human_Rights_Declaration.jpeg}
+  \label{fig:exemplo}
+\end{figure}
+
+\begin{Fonte}
+
+Fonte: (\protect\hyperlink{ref-silva2020}{Silva, 2020}).
+
+\end{Fonte}
+
+\hypertarget{discussuxe3o}{%
+\section{Discussão}\label{discussuxe3o}}
+
+Interprete os achados à luz da literatura, a plausibilidade dos
+resultados, limitações do estudo e implicações práticas/teóricas.
+Compare com trabalhos anteriores (e.g., ver Souza; Pereira
+(\protect\hyperlink{ref-souza2022}{2022})).
+
+\hypertarget{conclusuxe3o}{%
+\section{Conclusão}\label{conclusuxe3o}}
+
+Resuma as respostas aos objetivos, destaque contribuições e trabalhos
+futuros.
+
+\hypertarget{bibliography}{%
+\section*{Referências}\label{bibliography}}
+\addcontentsline{toc}{section}{Referências}
+
+\hypertarget{refs}{}
+\begin{CSLReferences}{0}{1}
+\leavevmode\vadjust pre{\hypertarget{ref-silva2020}{}}%
+SILVA, João P. \textbf{Introdução à Pesquisa Científica}. São Paulo:
+Editora Acadêmica, 2020.
+
+\leavevmode\vadjust pre{\hypertarget{ref-souza2022}{}}%
+SOUZA, Maria A.; PEREIRA, Carlos H.
+\href{https://doi.org/10.1234/rbpo.v42i3.2022}{Modelagem e otimização em
+sistemas discretos}. \textbf{Revista Brasileira de Pesquisa
+Operacional}, v. 42, n. 3, p. 123--145, 2022.
+
+\end{CSLReferences}
+
+\end{document}
